@@ -22,82 +22,80 @@ interface ProjectsProps {
   title?: string;
 }
 
+const projects: ProjectType[] = [
+  {
+    id: 1,
+    title: 'SiData DISKOMINFO SP Kota Surakarta',
+    description:
+      'Platform milik Pemerintah Kota Surakarta dikembangkan dalam program magang di Dinas Komunikasi dan Informatika. Menampilkan data kependudukan dalam bentuk statistik interaktif dengan fitur filter dan visualisasi yang menarik.',
+    image: '/images/sidata.png',
+    tags: ['Laravel 12', 'MySQL', 'Tailwind CSS', 'Authentication'],
+    liveUrl: '#',
+    githubUrl: 'https://github.com/aczaki/sidata.git',
+    featured: true,
+  },
+  {
+    id: 2,
+    title: 'SmartDraft - Website pembuatan surat otomatis',
+    description:
+      'Website untuk membuat surat otomatis menggunakan regex untuk memvalidasi dan mengisi formulir secara dinamis.',
+    image: '/images/smartdraft.png',
+    tags: ['Laravel 12', 'Tailwind CSS', 'MySQL', 'Authentication'],
+    liveUrl: 'https://smartdraft.smartsense.my.id',
+    githubUrl: 'https://github.com/aczaki/smartdraft.git',
+    featured: true,
+  },
+  {
+    id: 3,
+    title: 'Inventory Management System',
+    description:
+      'Website untuk mengelola inventaris barang gudang meliputi stok masuk, stok keluar, dan laporan inventaris. Dilengkapi dengan fitur autentikasi dan manajemen pengguna.',
+    image: '/images/inventory.png',
+    tags: ['Laravel 13', 'Tailwind CSS', 'React.js', 'MySQL', 'Authentication'],
+    liveUrl: '#',
+    githubUrl: 'https://github.com/aczaki/inventory-management.git',
+    featured: true,
+  }
+];
+
+const containerVariants = {
+  hidden: { opacity: 0 },
+  visible: {
+    opacity: 1,
+    transition: {
+      staggerChildren: 0.15,
+      delayChildren: 0.1,
+    },
+  },
+};
+
+const projectVariants = {
+  hidden: { opacity: 0, y: 20 },
+  visible: {
+    opacity: 1,
+    y: 0,
+    transition: { duration: 0.6 },
+  },
+};
+
 export default function Projects({ showViewAll = true, title = "Featured Projects" }: ProjectsProps = {}) {
   const [selectedProject, setSelectedProject] = useState<ProjectType | null>(null);
 
-  const projects: ProjectType[] = [
-    {
-      id: 1,
-      title: 'SiData DISKOMINFO SP Kota Surakarta',
-      description:
-        'Platform milik Pemerintah Kota Surakarta dikembangkan dalam program magang di Dinas Komunikasi dan Informatika. Menampilkan data kependudukan dalam bentuk statistik interaktif dengan fitur filter dan visualisasi yang menarik.',
-      image: '/images/sidata.png',
-      tags: ['Laravel 12', 'MySQL', 'Tailwind CSS', 'Authentication'],
-      liveUrl: '#',
-      githubUrl: 'https://github.com/aczaki/sidata.git',
-      featured: true,
-    },
-    {
-      id: 2,
-      title: 'SmartDraft - Website pembuatan surat otomatis',
-      description:
-        'Website untuk membuat surat otomatis menggunakan regex untuk memvalidasi dan mengisi formulir secara dinamis.',
-      image: '/images/smartdraft.png',
-      tags: ['Laravel 12', 'Tailwind CSS', 'MySQL', 'Authentication'],
-      liveUrl: 'https://smartdraft.smartsense.my.id',
-      githubUrl: 'https://github.com/aczaki/smartdraft.git',
-      featured: true,
-    },
-    {
-      id: 3,
-      title: 'Inventory Management System',
-      description:
-        'Website untuk mengelola inventaris barang gudang meliputi stok masuk, stok keluar, dan laporan inventaris. Dilengkapi dengan fitur autentikasi dan manajemen pengguna.',  
-      image: '/images/inventory.png',
-      tags: ['Laravel 13', 'Tailwind CSS', 'React.js', 'MySQL', 'Authentication'],
-      liveUrl: '#',
-      githubUrl: 'https://github.com/aczaki/inventory-management.git',
-      featured: true,
-    }
-  ];
-
-  const containerVariants = {
-    hidden: { opacity: 0 },
-    visible: {
-      opacity: 1,
-      transition: {
-        staggerChildren: 0.15,
-        delayChildren: 0.1,
-      },
-    },
-  };
-
-  const projectVariants = {
-    hidden: { opacity: 0, y: 20 },
-    visible: {
-      opacity: 1,
-      y: 0,
-      transition: { duration: 0.6 },
-    },
-  };
-
   return (
-    <section id="projects" className="py-24 px-4 sm:px-6 lg:px-8 bg-background/50">
-      <div className="max-w-6xl mx-auto">
-        <motion.h2 
-          className="text-4xl md:text-5xl font-bold mb-16 text-center"
+    <section id="projects" className="relative scroll-mt-16 py-24 px-4 sm:px-6 lg:px-8">
+      <div className="relative z-10 mx-auto max-w-6xl">
+        <motion.h2
+          className="mb-16 text-center font-display text-4xl font-bold text-on-sky md:text-5xl"
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
           transition={{ duration: 0.6 }}
         >
-          <span className="bg-linear-to-r from-primary to-secondary bg-clip-text text-transparent">
-            {title}
-          </span>
+          <span className="signal-underline">{title}</span>
         </motion.h2>
 
-        <motion.div 
-          className="grid md:grid-cols-2 gap-8 mb-12"
+        <motion.div
+          className="mb-12 grid gap-8 md:grid-cols-2"
           variants={containerVariants}
           initial="hidden"
           whileInView="visible"
@@ -107,52 +105,51 @@ export default function Projects({ showViewAll = true, title = "Featured Project
             <motion.div
               key={project.id}
               variants={projectVariants}
-              whileHover={{ translateY: -8 }}
+              whileHover={{ y: -4 }}
               onClick={() => setSelectedProject(project)}
-              className="group bg-white/65 backdrop-blur-md rounded-xl overflow-hidden shadow-md hover:shadow-xl transition-all duration-300 border border-border-color flex flex-col cursor-pointer"
+              className="surface-card group flex cursor-pointer flex-col overflow-hidden"
             >
-              {/* Project Image/Icon Area */ }
-              <div className="h-48 bg-gradient-to-br from-primary/10 to-primary/5 flex items-center justify-center relative overflow-hidden">
+              {/* Project Image/Icon Area */}
+              <div className="relative h-48 overflow-hidden bg-sky-soft">
                 {project.image ? (
                   <img
                     src={project.image}
                     alt={project.title}
-                    className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500"
+                    loading="lazy"
+                    decoding="async"
+                    className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
                   />
                 ) : (
-                  <div className="text-5xl opacity-80 group-hover:scale-110 transition-transform duration-300">
+                  <div className="flex h-full items-center justify-center text-5xl opacity-80">
                     📸
                   </div>
                 )}
-                {/* Overlay */}
-                <div className="absolute inset-0 bg-gradient-to-t from-black/40 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
               </div>
 
               {/* Project Content */}
-              <div className="p-6 flex-1 flex flex-col">
-                <h3 className="text-xl font-bold text-foreground mb-2 group-hover:text-primary transition-colors line-clamp-2">
+              <div className="flex flex-1 flex-col p-6">
+                <h3 className="mb-2 line-clamp-2 font-display text-xl font-bold text-foreground transition-colors group-hover:text-pink-text">
                   {project.title}
                 </h3>
 
-                <p className="text-foreground/70 text-sm mb-4 line-clamp-3 flex-1">
+                <p className="mb-4 line-clamp-3 flex-1 text-sm text-muted">
                   {project.description}
                 </p>
 
                 {/* Tech Stack */}
-                <div className="flex flex-wrap gap-2 mb-6">
-                  {project.tags.map((tag, idx) => (
-                    <motion.span
-                      key={idx}
-                      whileHover={{ scale: 1.05 }}
-                      className="text-xs px-2.5 py-1 bg-primary/5 text-primary rounded-full border border-primary/30 hover:bg-primary/10 transition-colors duration-300 font-medium"
+                <div className="mb-6 flex flex-wrap gap-2">
+                  {project.tags.map((tag) => (
+                    <span
+                      key={tag}
+                      className="glass-chip rounded-full px-2.5 py-1 text-xs font-medium text-sky-deep"
                     >
                       {tag}
-                    </motion.span>
+                    </span>
                   ))}
                 </div>
 
                 {/* Links */}
-                <div className="flex gap-3 pt-4 border-t border-border-color">
+                <div className="flex gap-3 border-t border-line pt-4">
                   {project.liveUrl && (
                     <a
                       href={project.liveUrl}
@@ -162,7 +159,11 @@ export default function Projects({ showViewAll = true, title = "Featured Project
                         e.stopPropagation();
                         if (project.liveUrl === '#') e.preventDefault();
                       }}
-                      className={`flex-1 text-center flex items-center justify-center gap-2 font-semibold py-2 rounded-lg transition-all duration-300 ${project.liveUrl !== '#' ? 'text-primary hover:text-primary hover:bg-primary/5' : 'text-foreground/50 bg-background cursor-not-allowed'}`}
+                      className={`flex flex-1 items-center justify-center gap-2 rounded-control py-2 text-center font-semibold transition-colors duration-300 ${
+                        project.liveUrl !== '#'
+                          ? 'text-sky-deep hover:bg-sky-soft hover:text-pink-text'
+                          : 'cursor-not-allowed bg-sky-soft text-muted'
+                      }`}
                     >
                       <ExternalLink size={16} />
                       Live
@@ -177,7 +178,11 @@ export default function Projects({ showViewAll = true, title = "Featured Project
                         e.stopPropagation();
                         if (project.githubUrl === '#') e.preventDefault();
                       }}
-                      className={`flex-1 text-center flex items-center justify-center gap-2 font-semibold py-2 rounded-lg transition-all duration-300 ${project.githubUrl !== '#' ? 'text-foreground/70 hover:text-primary hover:bg-primary/5' : 'text-foreground/50 bg-background cursor-not-allowed'}`}
+                      className={`flex flex-1 items-center justify-center gap-2 rounded-control py-2 text-center font-semibold transition-colors duration-300 ${
+                        project.githubUrl !== '#'
+                          ? 'text-sky-deep hover:bg-sky-soft hover:text-pink-text'
+                          : 'cursor-not-allowed bg-sky-soft text-muted'
+                      }`}
                     >
                       <FaGithub size={16} />
                       Code
@@ -191,7 +196,7 @@ export default function Projects({ showViewAll = true, title = "Featured Project
 
         {/* View More Button */}
         {showViewAll && (
-          <motion.div 
+          <motion.div
             className="text-center"
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
@@ -200,7 +205,7 @@ export default function Projects({ showViewAll = true, title = "Featured Project
           >
             <Link
               href="/projects"
-              className="inline-flex items-center px-8 py-4 glow-button rounded-lg font-semibold shadow-lg hover:shadow-xl transition-all duration-300 hover:-translate-y-1 gap-2"
+              className="btn-primary px-8 py-4"
             >
               Lihat Semua Proyek
               <ExternalLink size={18} />
@@ -212,41 +217,44 @@ export default function Projects({ showViewAll = true, title = "Featured Project
       {/* Modal Detail Project */}
       <AnimatePresence>
         {selectedProject && (
-          <div className="fixed inset-0 z-50 flex items-center justify-center p-4 sm:p-6" style={{ zIndex: 9999 }}>
+          <div className="fixed inset-0 z-[60] flex items-center justify-center p-4 sm:p-6">
             <motion.div
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
               exit={{ opacity: 0 }}
               onClick={() => setSelectedProject(null)}
-              className="absolute inset-0 bg-black/60 backdrop-blur-sm"
+              className="absolute inset-0 bg-[#021526]/70 backdrop-blur-md"
             />
-            
+
             <motion.div
               initial={{ opacity: 0, scale: 0.95, y: 20 }}
               animate={{ opacity: 1, scale: 1, y: 0 }}
               exit={{ opacity: 0, scale: 0.95, y: 20 }}
               transition={{ type: 'spring', damping: 25, stiffness: 300 }}
-              className="relative w-full max-w-3xl neon-border rounded-2xl-2xl overflow-hidden flex flex-col max-h-[90vh]"
+              className="glass-modal relative flex max-h-[90vh] w-full max-w-3xl flex-col overflow-hidden"
             >
               {/* Close Button */}
               <button
                 onClick={() => setSelectedProject(null)}
-                className="absolute top-4 right-4 p-2 bg-black/50 hover:bg-black/70 text-white rounded-full z-10 transition-colors backdrop-blur-md"
+                className="glass-chip absolute right-4 top-4 z-10 rounded-full bg-[#04182B]/80 p-2 text-foreground backdrop-blur-md transition-colors hover:border-sky-deep"
+                aria-label="Tutup detail proyek"
               >
                 <X size={20} />
               </button>
 
-              <div className="overflow-y-auto flex-1">
+              <div className="flex-1 overflow-y-auto">
                 {/* Header Image */}
-                <div className="h-64 sm:h-80 w-full relative bg-background">
+                <div className="relative h-64 w-full bg-sky-soft sm:h-80">
                   {selectedProject.image ? (
                     <img
                       src={selectedProject.image}
                       alt={selectedProject.title}
-                      className="w-full h-full object-cover"
+                      loading="lazy"
+                      decoding="async"
+                      className="h-full w-full object-cover"
                     />
                   ) : (
-                    <div className="w-full h-full flex items-center justify-center text-6xl bg-gradient-to-br from-primary/10 to-primary/5">
+                    <div className="flex h-full w-full items-center justify-center bg-sky-soft text-6xl">
                       📸
                     </div>
                   )}
@@ -254,28 +262,28 @@ export default function Projects({ showViewAll = true, title = "Featured Project
 
                 {/* Content */}
                 <div className="p-6 sm:p-8">
-                  <h3 className="text-2xl sm:text-3xl font-bold text-foreground mb-4">
+                  <h3 className="mb-4 font-display text-2xl font-bold text-foreground sm:text-3xl">
                     {selectedProject.title}
                   </h3>
-                  
-                  <div className="flex flex-wrap gap-2 mb-6">
-                    {selectedProject.tags.map((tag: string, idx: number) => (
+
+                  <div className="mb-6 flex flex-wrap gap-2">
+                    {selectedProject.tags.map((tag) => (
                       <span
-                        key={idx}
-                        className="text-sm px-3 py-1 bg-primary/5 text-primary rounded-full border border-primary/30 font-medium"
+                        key={tag}
+                        className="glass-chip rounded-full px-3 py-1 text-sm font-medium text-sky-deep"
                       >
                         {tag}
                       </span>
                     ))}
                   </div>
 
-                  <div className="prose max-w-none text-foreground/70 mb-8">
-                    <p className="text-base sm:text-lg leading-relaxed">
+                  <div className="mb-8 max-w-none text-muted">
+                    <p className="text-base leading-relaxed sm:text-lg">
                       {selectedProject.description}
                     </p>
                   </div>
 
-                  <div className="flex flex-col sm:flex-row gap-4 pt-6 border-t border-background">
+                  <div className="flex flex-col gap-4 border-t border-line pt-6 sm:flex-row">
                     {selectedProject.liveUrl && (
                       <a
                         href={selectedProject.liveUrl}
@@ -284,7 +292,11 @@ export default function Projects({ showViewAll = true, title = "Featured Project
                         onClick={(e) => {
                           if (selectedProject.liveUrl === '#') e.preventDefault();
                         }}
-                        className={`flex-1 flex items-center justify-center gap-2 font-semibold py-3 px-4 rounded-xl transition-all shadow-sm ${selectedProject.liveUrl !== '#' ? 'bg-primary text-white hover:bg-primary hover:shadow' : 'bg-border text-foreground/60 cursor-not-allowed'}`}
+                        className={
+                          selectedProject.liveUrl !== '#'
+                            ? 'btn-primary flex-1 px-4 py-3'
+                            : 'flex flex-1 cursor-not-allowed items-center justify-center gap-2 rounded-control bg-sky-soft px-4 py-3 font-semibold text-muted'
+                        }
                       >
                         <ExternalLink size={20} />
                         Kunjungi Live Demo
@@ -298,7 +310,11 @@ export default function Projects({ showViewAll = true, title = "Featured Project
                         onClick={(e) => {
                           if (selectedProject.githubUrl === '#') e.preventDefault();
                         }}
-                        className={`flex-1 flex items-center justify-center gap-2 font-semibold py-3 px-4 rounded-xl transition-all shadow-sm ${selectedProject.githubUrl !== '#' ? 'bg-foreground text-white hover:bg-foreground hover:shadow' : 'bg-border text-foreground/60 cursor-not-allowed'}`}
+                        className={
+                          selectedProject.githubUrl !== '#'
+                            ? 'btn-secondary flex-1 px-4 py-3'
+                            : 'flex flex-1 cursor-not-allowed items-center justify-center gap-2 rounded-control bg-sky-soft px-4 py-3 font-semibold text-muted'
+                        }
                       >
                         <FaGithub size={20} />
                         Lihat Kode (GitHub)
