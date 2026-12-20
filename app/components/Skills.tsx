@@ -12,7 +12,7 @@ const skillCategories = [
   {
     title: 'Backend',
     icon: Code2,
-    skills: ['Node.js', 'PHP', 'Laravel', 'RESTful API', 'Authentication', 'Deployment'],
+    skills: ['Node.js', 'PHP', 'Laravel', 'RESTful API', 'Golang', 'Authentication', 'Deployment'],
   },
   {
     title: 'Database',

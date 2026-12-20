@@ -13,7 +13,7 @@ const focusPoints = [
   'Belajar teknologi terbaru dan best practices',
 ];
 
-const techStack = ['React', 'Next.js', 'TypeScript', 'Tailwind CSS', 'Laravel', 'MySQL', 'MongoDB'];
+const techStack = ['React', 'Next.js', 'TypeScript', 'Tailwind CSS', 'Laravel', 'MySQL', 'MongoDB', 'Golang', 'PHP', 'Git'];
 
 const containerVariants = {
   hidden: { opacity: 0 },
