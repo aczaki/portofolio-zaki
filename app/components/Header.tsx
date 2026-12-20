@@ -3,6 +3,14 @@
 import { useState, useEffect } from 'react';
 import { Menu, X } from 'lucide-react';
 
+const navLinks = [
+  { name: 'Beranda', href: '#hero' },
+  { name: 'Tentang', href: '#about' },
+  { name: 'Skills', href: '#skills' },
+  { name: 'Proyek', href: '#projects' },
+  { name: 'Kontak', href: '#contact' },
+];
+
 export default function Header() {
   const [isOpen, setIsOpen] = useState(false);
   const [activeSection, setActiveSection] = useState('hero');
@@ -24,54 +32,49 @@ export default function Header() {
       }
     };
 
-    window.addEventListener('scroll', handleScroll);
+    window.addEventListener('scroll', handleScroll, { passive: true });
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
 
-  const navLinks = [
-    { name: 'Beranda', href: '#hero' },
-    { name: 'Tentang', href: '#about' },
-    { name: 'Skills', href: '#skills' },
-    { name: 'Proyek', href: '#projects' },
-    { name: 'Kontak', href: '#contact' },
-  ];
-
   return (
-    <header className="fixed top-0 left-0 right-0 z-50 neon-border !border-t-0 !border-l-0 !border-r-0">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="flex justify-between items-center h-16">
+    <header className="glass-header fixed left-3 right-3 top-3 z-50 rounded-2xl sm:left-4 sm:right-4 sm:top-4">
+      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+        <div className="flex h-16 items-center justify-between">
           {/* Logo */}
           <div className="shrink-0">
-            <a 
-              href="#hero" 
-              className="text-xl font-bold bg-linear-to-r from-primary to-secondary bg-clip-text text-transparent hover:opacity-80 transition-opacity"
+            <a
+              href="#hero"
+              className="font-display text-xl font-bold text-foreground transition-opacity hover:opacity-80"
             >
-              Achmad Zaki.
+              Achmad Zaki<span className="text-signal">.</span>
             </a>
           </div>
 
           {/* Desktop Navigation */}
-          <nav className="hidden md:flex space-x-1">
-            {navLinks.map((link) => (
-              <a
-                key={link.name}
-                href={link.href}
-                className={`px-4 py-2 rounded-lg text-sm font-medium transition-all duration-300 ${
-                  activeSection === link.href.slice(1)
-                    ? 'text-primary bg-primary/5'
-                    : 'text-foreground/70 hover:text-primary hover:bg-primary/50'
-                }`}
-              >
-                {link.name}
-              </a>
-            ))}
+          <nav className="hidden space-x-1 md:flex">
+            {navLinks.map((link) => {
+              const isActive = activeSection === link.href.slice(1);
+              return (
+                <a
+                  key={link.name}
+                  href={link.href}
+                  className={`relative rounded-control px-4 py-2 text-sm font-medium transition-colors duration-300 ${
+                    isActive
+                      ? 'text-foreground after:absolute after:inset-x-4 after:-bottom-0.5 after:h-0.5 after:rounded-full after:bg-signal'
+                      : 'text-muted hover:bg-sky-soft hover:text-foreground'
+                  }`}
+                >
+                  {link.name}
+                </a>
+              );
+            })}
           </nav>
 
           {/* Mobile Menu Button */}
           <div className="md:hidden">
             <button
               onClick={() => setIsOpen(!isOpen)}
-              className="text-foreground/70 hover:text-primary transition-colors p-2"
+              className="rounded-control p-2 text-foreground transition-colors hover:bg-sky-soft"
               aria-label="Toggle menu"
             >
               {isOpen ? <X size={24} /> : <Menu size={24} />}
@@ -81,21 +84,24 @@ export default function Header() {
 
         {/* Mobile Navigation */}
         {isOpen && (
-          <nav className="md:hidden pb-4 space-y-1">
-            {navLinks.map((link) => (
-              <a
-                key={link.name}
-                href={link.href}
-                className={`block px-4 py-2 rounded-lg text-sm font-medium transition-all ${
-                  activeSection === link.href.slice(1)
-                    ? 'text-primary bg-primary/5'
-                    : 'text-foreground/70 hover:text-primary hover:bg-primary/50'
-                }`}
-                onClick={() => setIsOpen(false)}
-              >
-                {link.name}
-              </a>
-            ))}
+          <nav className="space-y-1 border-t border-line pb-4 pt-3 md:hidden">
+            {navLinks.map((link) => {
+              const isActive = activeSection === link.href.slice(1);
+              return (
+                <a
+                  key={link.name}
+                  href={link.href}
+                  className={`block rounded-control border-l-2 px-4 py-2 text-sm font-medium transition-colors ${
+                    isActive
+                      ? 'border-signal bg-sky-soft text-foreground'
+                      : 'border-transparent text-muted hover:bg-sky-soft hover:text-foreground'
+                  }`}
+                  onClick={() => setIsOpen(false)}
+                >
+                  {link.name}
+                </a>
+              );
+            })}
           </nav>
         )}
       </div>

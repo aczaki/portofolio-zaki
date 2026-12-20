@@ -1,120 +1,72 @@
 'use client';
 
-import { useState } from 'react';
-import { Mail, Send } from 'lucide-react';
+import { Mail } from 'lucide-react';
 import { FaGithub, FaLinkedin, FaInstagram } from 'react-icons/fa';
 import { motion } from 'framer-motion';
 
+const contactMethods = [
+  {
+    icon: Mail,
+    title: 'Email',
+    value: 'achmadzakir.work@gmail.com',
+    link: 'mailto:achmadzakir.work@gmail.com',
+  },
+  {
+    icon: FaLinkedin,
+    title: 'LinkedIn',
+    value: 'Achmad Zaki Ramadani',
+    link: 'https://www.linkedin.com/in/achmad-zaki-ramadani-4626a6365/',
+  },
+  {
+    icon: FaGithub,
+    title: 'GitHub',
+    value: 'aczaki',
+    link: 'https://github.com/aczaki',
+  },
+  {
+    icon: FaInstagram,
+    title: 'Instagram',
+    value: 'aczaki.r',
+    link: 'https://www.instagram.com/aczaki.r/',
+  },
+];
+
+const containerVariants = {
+  hidden: { opacity: 0 },
+  visible: {
+    opacity: 1,
+    transition: {
+      staggerChildren: 0.1,
+      delayChildren: 0.1,
+    },
+  },
+};
+
+const itemVariants = {
+  hidden: { opacity: 0, y: 20 },
+  visible: {
+    opacity: 1,
+    y: 0,
+    transition: { duration: 0.6 },
+  },
+};
+
 export default function Contact() {
-  const [formData, setFormData] = useState({
-    name: '',
-    email: '',
-    subject: '',
-    message: '',
-  });
-
-  const [isSubmitting, setIsSubmitting] = useState(false);
-
-  const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
-    const { name, value } = e.target;
-    setFormData((prev) => {
-      return { ...prev, [name]: value };
-    });
-  };
-
-  const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
-    e.preventDefault();
-    setIsSubmitting(true);
-
-    try {
-      const response = await fetch('/api/send-email', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(formData),
-      });
-
-      if (response.ok) {
-        alert('✅ Pesan terkirim! Saya akan segera membalas.');
-        setFormData({ name: '', email: '', subject: '', message: '' });
-      } else {
-        alert('❌ Gagal mengirim pesan. Silakan coba lagi.');
-      }
-    } catch (error) {
-      alert('❌ Terjadi kesalahan. Silakan coba lagi.');
-      console.error('Error:', error);
-    } finally {
-      setIsSubmitting(false);
-    }
-  };
-
-  const contactMethods = [
-    {
-      icon: Mail,
-      title: 'Email',
-      value: 'achmadzakir.work@gmail.com',
-      link: 'mailto:achmadzakir.work@gmail.com',
-      color: 'from-red-500 to-red-600',
-    },
-    {
-      icon: FaLinkedin,
-      title: 'LinkedIn',
-      value: 'Achmad Zaki Ramadani',
-      link: 'https://www.linkedin.com/in/achmad-zaki-ramadani-4626a6365/',
-      color: 'from-blue-500 to-blue-600',
-    },
-    {
-      icon: FaGithub,
-      title: 'GitHub',
-      value: 'aczaki',
-      link: 'https://github.com/aczaki',
-      color: 'from-foreground/80 to-foreground',
-    },
-    {
-      icon: FaInstagram,
-      title: 'Instagram',
-      value: 'aczaki.r',
-      link: 'https://www.instagram.com/aczaki.r/',
-      color: 'from-pink-500 to-rose-600',
-    },
-  ];
-
-  const containerVariants = {
-    hidden: { opacity: 0 },
-    visible: {
-      opacity: 1,
-      transition: {
-        staggerChildren: 0.1,
-        delayChildren: 0.1,
-      },
-    },
-  };
-
-  const itemVariants = {
-    hidden: { opacity: 0, y: 20 },
-    visible: {
-      opacity: 1,
-      y: 0,
-      transition: { duration: 0.6 },
-    },
-  };
-
   return (
-    <section id="contact" className="py-24 px-4 sm:px-6 lg:px-8">
-      <div className="max-w-4xl mx-auto">
-        <motion.h2 
-          className="text-4xl md:text-5xl font-bold mb-4 text-center"
+    <section id="contact" className="relative scroll-mt-16 py-24 px-4 sm:px-6 lg:px-8">
+      <div className="relative z-10 mx-auto max-w-4xl">
+        <motion.h2
+          className="mb-4 text-center font-display text-4xl font-bold text-on-sky md:text-5xl"
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
           transition={{ duration: 0.6 }}
         >
-          <span className="bg-linear-to-r from-primary to-secondary bg-clip-text text-transparent">
-            Mari Berkolaborasi
-          </span>
+          <span className="signal-underline">Mari Berkolaborasi</span>
         </motion.h2>
-        
-        <motion.p 
-          className="text-center text-foreground/70 mb-12 text-lg"
+
+        <motion.p
+          className="mb-12 text-center text-lg text-on-sky"
           initial={{ opacity: 0 }}
           whileInView={{ opacity: 1 }}
           viewport={{ once: true }}
@@ -125,32 +77,31 @@ export default function Contact() {
         </motion.p>
 
         {/* Contact Methods */}
-        <motion.div 
-          className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-3 md:gap-6 mb-12"
+        <motion.div
+          className="mb-12 grid grid-cols-2 gap-3 md:grid-cols-3 md:gap-6 lg:grid-cols-4"
           variants={containerVariants}
           initial="hidden"
           whileInView="visible"
           viewport={{ once: true }}
         >
-          {contactMethods.map((contact, idx) => {
+          {contactMethods.map((contact) => {
             const IconComponent = contact.icon;
             return (
               <motion.a
-                key={idx}
+                key={contact.title}
                 href={contact.link}
                 target="_blank"
                 rel="noopener noreferrer"
                 variants={itemVariants}
-                whileHover={{ translateY: -4 }}
-                className="group bg-white/65 backdrop-blur-md border border-border-color rounded-lg md:rounded-xl p-4 md:p-6 hover:shadow-lg hover:border-secondary transition-all duration-300 flex flex-col items-center text-center"
+                className="surface-card group flex flex-col items-center p-4 text-center md:p-6"
               >
-                <div className={`inline-flex items-center justify-center w-10 md:w-12 h-10 md:h-12 rounded-lg bg-gradient-to-br ${contact.color} mb-3 md:mb-4`}>
-                  <IconComponent className="w-5 md:w-6 h-5 md:h-6 text-white" />
+                <div className="glass-chip mb-3 inline-flex h-10 w-10 items-center justify-center rounded-control text-sky-deep transition-colors group-hover:bg-signal/20 group-hover:text-pink-text md:mb-4 md:h-12 md:w-12">
+                  <IconComponent className="h-5 w-5 md:h-6 md:w-6" />
                 </div>
-                <h3 className="text-base md:text-lg font-semibold text-foreground mb-1 md:mb-2 group-hover:text-primary transition-colors">
+                <h3 className="mb-1 text-base font-semibold text-foreground transition-colors group-hover:text-pink-text md:mb-2 md:text-lg">
                   {contact.title}
                 </h3>
-                <p className="text-foreground/70 text-xs md:text-sm break-all hover:text-primary transition-colors line-clamp-3">
+                <p className="line-clamp-3 break-all text-xs text-muted transition-colors hover:text-pink-text md:text-sm">
                   {contact.value}
                 </p>
               </motion.a>
@@ -161,7 +112,7 @@ export default function Contact() {
         {/* Divider */}
         <div className="relative mb-12">
           <div className="absolute inset-0 flex items-center">
-            <div className="w-full border-t border-border-color"></div>
+            <div className="w-full border-t border-line"></div>
           </div>
         </div>
       </div>

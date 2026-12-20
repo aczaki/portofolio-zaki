@@ -2,104 +2,105 @@
 
 import { ChevronDown } from 'lucide-react';
 import { motion } from 'framer-motion';
+import { getScrollBehavior } from '../lib/scroll';
+
+const containerVariants = {
+  hidden: { opacity: 0 },
+  visible: {
+    opacity: 1,
+    transition: {
+      staggerChildren: 0.2,
+      delayChildren: 0.3,
+    },
+  },
+};
+
+const itemVariants = {
+  hidden: { opacity: 0, y: 20 },
+  visible: {
+    opacity: 1,
+    y: 0,
+    transition: { duration: 0.8, type: 'spring' as const, damping: 15, stiffness: 30 },
+  },
+};
 
 export default function HeroSection() {
-  const containerVariants = {
-    hidden: { opacity: 0 },
-    visible: {
-      opacity: 1,
-      transition: {
-        staggerChildren: 0.2,
-        delayChildren: 0.3,
-      },
-    },
-  };
-
-  const itemVariants = {
-    hidden: { opacity: 0, y: 20 },
-    visible: {
-      opacity: 1,
-      y: 0,
-      transition: { duration: 0.8, type: 'spring' as const, damping: 15, stiffness: 30 },
-    },
-  };
-
   const scrollDown = () => {
     const aboutSection = document.getElementById('about');
-    aboutSection?.scrollIntoView({ behavior: 'smooth' });
+    aboutSection?.scrollIntoView({ behavior: getScrollBehavior() });
   };
 
   return (
     <section
       id="hero"
-      className="relative pt-32 pb-20 px-4 sm:px-6 lg:px-8 min-h-screen flex items-center justify-center overflow-hidden"
+      className="relative flex min-h-screen scroll-mt-16 items-center justify-center px-4 pb-20 pt-32 sm:px-6 lg:px-8"
     >
-      {/* Decorative gradient blur backgrounds */}
-      <div className="absolute top-20 right-10 w-96 h-96 bg-primary/30 rounded-full blur-3xl opacity-40 -z-10"></div>
-      <div className="absolute bottom-32 left-20 w-80 h-80 bg-primary/40 rounded-full blur-3xl opacity-30 -z-10"></div>
-      <div className="absolute top-1/2 left-1/2 w-96 h-96 bg-primary/20 rounded-full blur-3xl opacity-20 -z-10 transform -translate-x-1/2"></div>
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute left-[12%] top-28 hidden h-4 w-4 rounded-full bg-signal md:block"
+      />
 
-      <motion.div 
-        className="max-w-4xl mx-auto text-center relative z-10"
+      <motion.div
+        className="relative z-10 mx-auto max-w-4xl text-center"
         variants={containerVariants}
         initial="hidden"
         animate="visible"
       >
         {/* Main Heading */}
         <motion.div variants={itemVariants}>
-          <h1 className="text-5xl md:text-7xl font-bold mb-4 leading-tight">
-            <span className="block text-foreground">Halo, Saya</span>
-            <span className="block bg-linear-to-r from-primary to-secondary bg-clip-text text-transparent">
+          <h1 className="mb-4 font-display text-5xl font-bold leading-tight md:text-7xl">
+            <span className="block text-on-sky">Halo, Saya</span>
+            <span className="signal-underline mt-2 block bg-gradient-to-r from-white via-[#D6F1FF] to-sky bg-clip-text text-transparent">
               Achmad Zaki Ramadani
             </span>
           </h1>
         </motion.div>
 
         {/* Subtitle */}
-        <motion.p 
+        <motion.p
           variants={itemVariants}
-          className="text-2xl md:text-3xl text-foreground/70 font-medium mb-6"
+          className="mb-6 text-2xl font-medium text-on-sky md:text-3xl"
         >
           Full Stack Developer
         </motion.p>
 
         {/* Description */}
-        <motion.p 
+        <motion.p
           variants={itemVariants}
-          className="text-lg md:text-xl text-foreground/70 mb-12 max-w-2xl mx-auto leading-relaxed"
+          className="mx-auto mb-12 max-w-2xl text-lg leading-relaxed text-on-sky md:text-xl"
         >
           Membangun pengalaman digital yang fungsional dan inovatif. Ahli dalam menggunakan{' '}
-          <span className="text-primary font-semibold">Laravel, Next.js, TypeScript</span> dan teknologi modern lainnya.
+          <span className="font-semibold text-on-sky underline decoration-white decoration-2 underline-offset-4">Laravel, Next.js, TypeScript</span> dan teknologi modern lainnya.
         </motion.p>
 
         {/* CTA Buttons */}
-        <motion.div 
+        <motion.div
           variants={itemVariants}
-          className="flex flex-col sm:flex-row gap-4 justify-center mb-16"
+          className="mb-16 flex flex-col justify-center gap-4 sm:flex-row"
         >
           <a
             href="#projects"
-            className="group px-8 py-4 glow-button rounded-lg font-semibold shadow-lg hover:shadow-xl transition-all duration-300 hover:-translate-y-1 flex items-center justify-center gap-2"
+            className="btn-primary group px-8 py-4"
           >
             Lihat Proyek
-            <ChevronDown size={20} className="group-hover:translate-y-1 transition-transform" />
+            <ChevronDown size={20} className="transition-transform group-hover:translate-y-1" />
           </a>
           <a
             href="#contact"
-            className="px-8 py-4 border-2 border-border-color text-foreground rounded-lg font-semibold hover:border-secondary hover:bg-primary/50 transition-all duration-300 hover:-translate-y-1"
+            className="btn-secondary px-8 py-4"
           >
             Hubungi Saya
           </a>
         </motion.div>
 
         {/* Scroll Indicator */}
-        <motion.div 
+        <motion.div
           variants={itemVariants}
           className="flex justify-center pt-8"
         >
           <button
             onClick={scrollDown}
-            className="p-2 rounded-full border-2 border-border-color text-foreground/70 hover:border-secondary hover:text-primary transition-all duration-300"
+            className="glass-chip rounded-full p-2 text-sky-deep transition-colors hover:border-sky-deep"
             aria-label="Scroll down"
           >
             <motion.div
