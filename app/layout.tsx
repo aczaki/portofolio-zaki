@@ -2,6 +2,8 @@ import type { Metadata } from "next";
 import { Bricolage_Grotesque, Instrument_Sans } from "next/font/google";
 import "./globals.css";
 import MotionProvider from "./components/MotionProvider";
+import Intro from "./components/Intro";
+import { getIntroInitScript } from "./lib/intro";
 
 const bricolage = Bricolage_Grotesque({
   subsets: ["latin"],
@@ -39,13 +41,16 @@ export default function RootLayout({
     <html
       lang="en"
       className={`${bricolage.variable} ${instrument.variable} h-full antialiased`}
+      suppressHydrationWarning
     >
       <meta name="google-site-verification" content="emZqHluxGZgqYkxQKx0yjsEO0feq0GTYSGP2n7BqUrY" />
       <body className="min-h-full flex flex-col">
+        <script dangerouslySetInnerHTML={{ __html: getIntroInitScript() }} />
         <div
           aria-hidden="true"
           className="ambient-backdrop pointer-events-none fixed inset-0 -z-10"
         />
+        <Intro />
         <MotionProvider>{children}</MotionProvider>
       </body>
     </html>

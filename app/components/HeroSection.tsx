@@ -1,8 +1,10 @@
 'use client';
 
+import { useEffect, useState } from 'react';
 import { ChevronDown } from 'lucide-react';
 import { motion } from 'framer-motion';
 import { getScrollBehavior } from '../lib/scroll';
+import { INTRO_TIMING } from '../lib/intro';
 
 const containerVariants = {
   hidden: { opacity: 0 },
@@ -25,6 +27,42 @@ const itemVariants = {
 };
 
 export default function HeroSection() {
+  const [introDone, setIntroDone] = useState(() => {
+    if (typeof document === 'undefined') return false;
+    return document.documentElement.dataset.intro !== 'show';
+  });
+
+  useEffect(() => {
+    if (introDone) return;
+
+    const handleAnimationStart = (event: AnimationEvent) => {
+      if (event.animationName === 'intro-exit') {
+        setIntroDone(true);
+      }
+    };
+
+    document.addEventListener('animationstart', handleAnimationStart);
+
+    // Cadangan bila event terlewat (mis. hidrasi baru selesai setelah animasi exit mulai).
+    const introElement = document.querySelector<HTMLElement>('[data-intro-root]');
+    const exitAnimation = introElement
+      ?.getAnimations()
+      .find((animation) => (animation as CSSAnimation).animationName === 'intro-exit');
+    const exitAlreadyStarted =
+      exitAnimation !== undefined &&
+      Number(exitAnimation.currentTime ?? 0) >= INTRO_TIMING.exitDelayMs;
+
+    const fallback = window.setTimeout(
+      () => setIntroDone(true),
+      exitAlreadyStarted ? 0 : INTRO_TIMING.exitDelayMs,
+    );
+
+    return () => {
+      document.removeEventListener('animationstart', handleAnimationStart);
+      window.clearTimeout(fallback);
+    };
+  }, [introDone]);
+
   const scrollDown = () => {
     const aboutSection = document.getElementById('about');
     aboutSection?.scrollIntoView({ behavior: getScrollBehavior() });
@@ -44,7 +82,7 @@ export default function HeroSection() {
         className="relative z-10 mx-auto max-w-4xl text-center"
         variants={containerVariants}
         initial="hidden"
-        animate="visible"
+        animate={introDone ? 'visible' : 'hidden'}
       >
         {/* Main Heading */}
         <motion.div variants={itemVariants}>
@@ -104,8 +142,8 @@ export default function HeroSection() {
             aria-label="Scroll down"
           >
             <motion.div
-              animate={{ y: [0, 8, 0] }}
-              transition={{ duration: 2, repeat: Infinity }}
+              animate={introDone ? { y: [0, 8, 0] } : { y: 0 }}
+              transition={{ duration: 2, repeat: introDone ? Infinity : 0 }}
             >
               <ChevronDown size={24} />
             </motion.div>
